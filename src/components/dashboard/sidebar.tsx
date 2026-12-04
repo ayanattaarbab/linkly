@@ -60,7 +60,9 @@ export function DashboardSidebar({
       <div className="flex flex-col min-h-0">
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-6 border-b border-border shrink-0">
-          <LinklyLogo size="sm" href="/app" onClick={() => onClose?.()} />
+          <div onClick={() => onClose?.()}>
+            <LinklyLogo size="sm" href="/app" />
+          </div>
           {onClose && (
             <button
               type="button"
