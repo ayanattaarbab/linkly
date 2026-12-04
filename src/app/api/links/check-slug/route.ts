@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     const parsed = checkSlugSchema.safeParse({ slug });
     if (!parsed.success) {
       return NextResponse.json(
-        { available: false, error: parsed.error.errors[0]?.message },
+        { available: false, error: parsed.error.issues[0]?.message },
         { status: 400 }
       );
     }
