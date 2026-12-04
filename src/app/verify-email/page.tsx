@@ -1,17 +1,17 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowRight, Mail, ShieldCheck, RefreshCw, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Mail, ShieldCheck, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LinklyLogo } from "@/components/brand/logo";
 
 const OTP_LENGTH = 6;
 
-export default function VerifyEmailPage() {
+function VerifyEmailContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
@@ -179,22 +179,4 @@ export default function VerifyEmailPage() {
                 disabled={!canResend || resending || loading}
                 className="inline-flex items-center gap-2 text-ink/80 hover:text-ink disabled:text-muted-foreground disabled:cursor-not-allowed"
               >
-                <RefreshCw className={`w-4 h-4 ${resending ? "animate-spin" : ""}`} />
-                {canResend ? "Resend code" : `Resend in ${resendSeconds}s`}
-              </button>
-
-              <div className="inline-flex items-center gap-2 text-emerald-700">
-                <ShieldCheck className="w-4 h-4" />
-                Secure verification
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          Wrong email? <Link href="/register" className="underline hover:text-ink font-medium">Go back</Link>
-        </p>
-      </div>
-    </div>
-  );
-}
+                <RefreshCw className={`w-4 h
