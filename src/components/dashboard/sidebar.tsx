@@ -13,9 +13,9 @@ import {
   QrCode,
   CreditCard,
   Settings,
-  Plus,
   Sparkles,
   LogOut,
+  X,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,8 @@ interface SidebarProps {
     image?: string | null;
     plan?: string;
   };
-  onCreateLinkClick: () => void;
+  onCreateLinkClick?: () => void;
+  onClose?: () => void;
   className?: string;
 }
 
@@ -42,7 +43,7 @@ const navItems = [
 
 export function DashboardSidebar({
   user,
-  onCreateLinkClick,
+  onClose,
   className,
 }: SidebarProps) {
   const pathname = usePathname();
@@ -51,29 +52,29 @@ export function DashboardSidebar({
   return (
     <aside
       className={cn(
-        "w-64 border-r border-border bg-white flex flex-col justify-between shrink-0 min-h-screen",
+        "w-64 h-dvh sticky top-0 overflow-hidden border-r border-border bg-white flex flex-col justify-between shrink-0",
         className
       )}
     >
-      <div>
+      {/* Top Section: Brand + Navigation */}
+      <div className="flex flex-col min-h-0">
         {/* Brand Header */}
-        <div className="h-16 flex items-center px-6 border-b border-border">
-          <LinklyLogo size="sm" href="/app" />
+        <div className="h-16 flex items-center justify-between px-6 border-b border-border shrink-0">
+          <LinklyLogo size="sm" href="/app" onClick={() => onClose?.()} />
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close sidebar"
+              className="lg:hidden p-1.5 -mr-1.5 text-muted-foreground hover:text-ink rounded-lg transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
-        {/* Primary Action Button */}
-        <div className="p-4">
-          <Button
-            variant="primary"
-            onClick={onCreateLinkClick}
-            className="w-full justify-center gap-2 font-black shadow-md rounded-xl h-11"
-          >
-            <Plus className="w-4 h-4 stroke-[3]" /> Create Link
-          </Button>
-        </div>
-
-        {/* Navigation links */}
-        <nav className="px-3 space-y-1">
+        {/* Navigation links (extra bottom padding below Settings) */}
+        <nav className="px-3 pt-4 pb-8 space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -85,9 +86,12 @@ export function DashboardSidebar({
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => onClose?.()}
                 className={cn(
                   "group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm tracking-[-0.01em] transition-all duration-300",
-                  isActive ? "text-ink" : "text-muted-foreground hover:text-ink"
+                  isActive
+                    ? "text-ink font-semibold bg-canvas/70"
+                    : "text-muted-foreground hover:text-ink hover:bg-canvas/40"
                 )}
               >
                 <span
@@ -98,11 +102,13 @@ export function DashboardSidebar({
                 />
                 <Icon
                   className={cn(
-                    "relative z-10 w-4 h-4 transition-colors duration-300",
+                    "relative z-10 w-4 h-4 shrink-0 transition-colors duration-300",
                     isActive ? "text-ink" : "text-muted-foreground group-hover:text-ink"
                   )}
                 />
-                <span className="relative z-10 transition-colors duration-300">{item.label}</span>
+                <span className="relative z-10 transition-colors duration-300">
+                  {item.label}
+                </span>
               </Link>
             );
           })}
@@ -110,15 +116,15 @@ export function DashboardSidebar({
       </div>
 
       {/* Bottom Profile & Plan Box */}
-      <div className="p-4 border-t border-border space-y-3">
+      <div className="p-3.5 border-t border-border space-y-2.5 shrink-0">
         {/* Upgrade card if on Free plan */}
         {!isPro && (
-          <div className="p-3.5 rounded-2xl bg-canvas border border-border space-y-2">
+          <div className="p-3 rounded-2xl bg-canvas border border-border space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-ink">Free Plan</span>
               <PlanBadge plan="free" />
             </div>
-            <p className="text-[11px] text-muted-foreground leading-tight">
+            <p className="text-[11px] text-muted-foreground leading-snug">
               Unlock advanced analytics, bulk links, and higher-volume usage.
             </p>
             <Button
@@ -127,7 +133,7 @@ export function DashboardSidebar({
               asChild
               className="w-full text-xs font-bold gap-1.5 h-8 rounded-lg"
             >
-              <Link href="/app/billing">
+              <Link href="/app/billing" onClick={() => onClose?.()}>
                 <Sparkles className="w-3 h-3 text-lime-brand fill-lime-brand" />
                 Upgrade to Pro
               </Link>
@@ -151,9 +157,10 @@ export function DashboardSidebar({
             </div>
           </div>
           <button
+            type="button"
             onClick={() => signOut({ callbackUrl: "/" })}
             title="Sign out"
-            className="p-1.5 text-muted-foreground hover:text-ink rounded-lg transition-colors"
+            className="p-1.5 text-muted-foreground hover:text-ink rounded-lg transition-colors shrink-0"
           >
             <LogOut className="w-4 h-4" />
           </button>
