@@ -179,4 +179,30 @@ function VerifyEmailContent() {
                 disabled={!canResend || resending || loading}
                 className="inline-flex items-center gap-2 text-ink/80 hover:text-ink disabled:text-muted-foreground disabled:cursor-not-allowed"
               >
-                <RefreshCw className={`w-4 h
+                <RefreshCw className={`w-4 h-4 ${resending ? "animate-spin" : ""}`} />
+                {canResend ? "Resend code" : `Resend in ${resendSeconds}s`}
+              </button>
+
+              <div className="inline-flex items-center gap-2 text-emerald-700">
+                <ShieldCheck className="w-4 h-4" />
+                Secure verification
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          Wrong email? <Link href="/register" className="underline hover:text-ink font-medium">Go back</Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function VerifyEmailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
+      <VerifyEmailContent />
+    </Suspense>
+  );
+}
