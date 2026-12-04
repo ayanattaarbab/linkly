@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { DashboardSidebar } from "./sidebar";
 import { DashboardHeader } from "./header";
 import { CreateLinkDialog } from "./create-link-dialog";
-import { X } from "lucide-react";
 
 interface DashboardShellProps {
   user: {
@@ -51,7 +50,6 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
       {/* Desktop Sidebar */}
       <DashboardSidebar
         user={currentUser}
-        onCreateLinkClick={() => setCreateDialogOpen(true)}
         className="hidden lg:flex"
       />
 
@@ -62,19 +60,10 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
             className="fixed inset-0 bg-ink/50 backdrop-blur-sm"
             onClick={() => setMobileSidebarOpen(false)}
           />
-          <div className="relative z-10 flex flex-col w-64 bg-white animate-in slide-in-from-left duration-200">
-            <button
-              onClick={() => setMobileSidebarOpen(false)}
-              className="absolute top-4 right-4 p-1.5 text-muted-foreground hover:text-ink rounded-lg"
-            >
-              <X className="w-5 h-5" />
-            </button>
+          <div className="relative z-10 flex flex-col w-64 h-dvh bg-white animate-in slide-in-from-left duration-200">
             <DashboardSidebar
               user={currentUser}
-              onCreateLinkClick={() => {
-                setMobileSidebarOpen(false);
-                setCreateDialogOpen(true);
-              }}
+              onClose={() => setMobileSidebarOpen(false)}
               className="flex border-r-0"
             />
           </div>
